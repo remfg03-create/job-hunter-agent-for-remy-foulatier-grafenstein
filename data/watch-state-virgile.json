@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-02T01:58:10.875Z",
+  "lastRunAt": "2026-12-03T06:54:12.943Z",
   "knownJobIds": [
     "elmo:grandprix:89",
     "workday:tennis:Workday-Functional-Lead--HCM-_R5195",
@@ -681,26 +681,39 @@
     "adzuna:5984813974",
     "adzuna:5983397903",
     "adzuna:5983622085",
-    "adzuna:5983550062"
+    "adzuna:5983550062",
+    "elmo:grandprix:95",
+    "elmo:grandprix:96",
+    "elmo:grandprix:97",
+    "adzuna:5987282405",
+    "adzuna:5985724905",
+    "adzuna:5984908343",
+    "adzuna:5982330340",
+    "adzuna:5984912587",
+    "adzuna:5986040729",
+    "adzuna:5985610245",
+    "adzuna:5987228423",
+    "adzuna:5980908902",
+    "adzuna:5985153641"
   ],
   "sourceHealth": {
     "elmo:grandprix:AustralianGrandPrixCorporationHeadOffice": {
-      "lastSuccessAt": "2026-12-02T01:58:10.875Z",
+      "lastSuccessAt": "2026-12-03T06:54:12.943Z",
       "lastErrorAt": "2026-11-20T19:55:34.434Z",
       "consecutiveFailures": 0
     },
     "elmo:grandprix:AustralianGrandPrixCorporationEvents": {
-      "lastSuccessAt": "2026-12-02T01:58:10.875Z",
+      "lastSuccessAt": "2026-12-03T06:54:12.943Z",
       "lastErrorAt": "2026-11-20T19:55:34.434Z",
       "consecutiveFailures": 0
     },
     "workday:tennis": {
       "lastSuccessAt": "2026-12-01T01:43:44.509Z",
-      "lastErrorAt": "2026-12-02T01:58:10.875Z",
-      "consecutiveFailures": 1
+      "lastErrorAt": "2026-12-03T06:54:12.943Z",
+      "consecutiveFailures": 2
     },
     "adzuna:au": {
-      "lastSuccessAt": "2026-12-02T01:58:10.875Z",
+      "lastSuccessAt": "2026-12-03T06:54:12.943Z",
       "lastErrorAt": null,
       "consecutiveFailures": 0
     }
