@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-06T07:05:22.709Z",
+  "lastRunAt": "2026-12-06T20:17:45.258Z",
   "knownJobIds": [
     "elmo:grandprix:89",
     "workday:tennis:Workday-Functional-Lead--HCM-_R5195",
@@ -713,26 +713,28 @@
     "adzuna:5991966239",
     "adzuna:5991966233",
     "adzuna:5991639312",
-    "adzuna:5990516018"
+    "adzuna:5990516018",
+    "adzuna:5985116682",
+    "adzuna:5992661922"
   ],
   "sourceHealth": {
     "elmo:grandprix:AustralianGrandPrixCorporationHeadOffice": {
-      "lastSuccessAt": "2026-12-06T07:05:22.709Z",
+      "lastSuccessAt": "2026-12-06T20:17:45.258Z",
       "lastErrorAt": "2026-11-20T19:55:34.434Z",
       "consecutiveFailures": 0
     },
     "elmo:grandprix:AustralianGrandPrixCorporationEvents": {
-      "lastSuccessAt": "2026-12-06T07:05:22.709Z",
+      "lastSuccessAt": "2026-12-06T20:17:45.258Z",
       "lastErrorAt": "2026-11-20T19:55:34.434Z",
       "consecutiveFailures": 0
     },
     "workday:tennis": {
       "lastSuccessAt": "2026-12-01T01:43:44.509Z",
-      "lastErrorAt": "2026-12-06T07:05:22.709Z",
-      "consecutiveFailures": 7
+      "lastErrorAt": "2026-12-06T20:17:45.258Z",
+      "consecutiveFailures": 8
     },
     "adzuna:au": {
-      "lastSuccessAt": "2026-12-06T07:05:22.709Z",
+      "lastSuccessAt": "2026-12-06T20:17:45.258Z",
       "lastErrorAt": null,
       "consecutiveFailures": 0
     }
