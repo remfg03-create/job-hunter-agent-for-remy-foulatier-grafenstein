@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-08T18:01:47.161Z",
+  "lastRunAt": "2026-12-09T10:56:35.074Z",
   "knownJobIds": [
     "adzuna:5873126771",
     "adzuna:5875679714",
@@ -722,26 +722,28 @@
     "adzuna:5992661922",
     "adzuna:5992871606",
     "adzuna:5992670028",
-    "workday:tennis:Financial-Planning-Analyst_R5467"
+    "workday:tennis:Financial-Planning-Analyst_R5467",
+    "adzuna:5995399933",
+    "adzuna:5994789018"
   ],
   "sourceHealth": {
     "elmo:grandprix:AustralianGrandPrixCorporationHeadOffice": {
-      "lastSuccessAt": "2026-12-08T18:01:47.161Z",
+      "lastSuccessAt": "2026-12-09T10:56:35.074Z",
       "lastErrorAt": "2026-11-20T19:55:27.684Z",
       "consecutiveFailures": 0
     },
     "elmo:grandprix:AustralianGrandPrixCorporationEvents": {
-      "lastSuccessAt": "2026-12-08T18:01:47.161Z",
+      "lastSuccessAt": "2026-12-09T10:56:35.074Z",
       "lastErrorAt": "2026-11-20T19:55:27.684Z",
       "consecutiveFailures": 0
     },
     "workday:tennis": {
       "lastSuccessAt": "2026-12-08T01:46:19.961Z",
-      "lastErrorAt": "2026-12-08T18:01:47.161Z",
-      "consecutiveFailures": 1
+      "lastErrorAt": "2026-12-09T10:56:35.074Z",
+      "consecutiveFailures": 2
     },
     "adzuna:au": {
-      "lastSuccessAt": "2026-12-08T18:01:47.161Z",
+      "lastSuccessAt": "2026-12-09T10:56:35.074Z",
       "lastErrorAt": null,
       "consecutiveFailures": 0
     }
