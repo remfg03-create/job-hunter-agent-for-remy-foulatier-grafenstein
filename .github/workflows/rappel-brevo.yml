@@ -1,0 +1,52 @@
+name: Rappel Brevo (unique)
+
+# Rappel par e-mail demandé par Rémy le 2026-12-18 : renvoyer la campagne
+# Open Kart 2027 aux non-ouvreurs. 07:00 UTC le 19 décembre = 08:00 à Paris
+# (GitHub peut retarder un cron de quelques minutes). Le garde-fou sur l'année
+# empêche tout renvoi en 2027 : ce fichier peut être supprimé après l'envoi.
+
+on:
+  schedule:
+    - cron: "0 7 19 12 *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Afficher le message sans l'envoyer"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  rappel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Seulement en 2026
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%Y)" != "2026" ]; then
+            echo "Hors 2026 : rappel ignoré."
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/checkout@v4
+        if: env.SKIP != '1'
+
+      - uses: actions/setup-node@v4
+        if: env.SKIP != '1'
+        with:
+          node-version: "20"
+          cache: npm
+
+      - run: npm ci
+        if: env.SKIP != '1'
+
+      - name: Envoyer le rappel
+        if: env.SKIP != '1'
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: npx tsx scripts/rappel-brevo.ts
