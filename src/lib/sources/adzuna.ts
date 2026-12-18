@@ -85,11 +85,13 @@ function searchUrl(cfg: AdzunaConfig, query: string, titleOnly: boolean): string
     app_key: cfg.appKey,
     results_per_page: String(cfg.resultsPerQuery ?? 20),
     what_phrase: query,
-    where: cfg.where ?? "melbourne",
     max_days_old: String(cfg.maxDaysOld ?? 7),
     sort_by: "date",
     "content-type": "application/json",
   });
+  // `where` vide = toute l'Australie (Coupe du monde de rugby : Sydney, etc.).
+  const where = cfg.where ?? "melbourne";
+  if (where) params.set("where", where);
   if (titleOnly) params.set("title_only", query);
   return `https://api.adzuna.com/v1/api/jobs/au/search/1?${params}`;
 }

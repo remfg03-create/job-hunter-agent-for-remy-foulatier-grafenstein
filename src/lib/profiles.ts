@@ -9,7 +9,7 @@
  * secrets GitHub.
  */
 
-import { WATCHLIST, type WatchTarget } from "@/lib/watchlist";
+import { WATCHLIST, RWC_TARGETS, type WatchTarget } from "@/lib/watchlist";
 import type { AdzunaTarget } from "@/lib/watchlist";
 import { OFF_PROFILE_EVENTS, TOO_SENIOR, type Screening } from "@/lib/relevance";
 import type { HighlightOptions } from "@/lib/highlight";
@@ -44,7 +44,10 @@ const ENTRY_LEVEL_TERMS = [
 const MATTHIEU_TARGETS: WatchTarget[] = [
   // Mêmes employeurs que Rémy et Virgile, mais filtrés sur l'entrée de
   // carrière : demandé le 2026-09-15, « si des offres de stages se montrent ».
-  ...WATCHLIST.filter((t) => t.type !== "adzuna").map((t) => ({
+  // La Coupe du monde de rugby n'a pas été demandée pour lui.
+  ...WATCHLIST.filter(
+    (t) => t.type !== "adzuna" && !RWC_TARGETS.some((r) => r.id === t.id)
+  ).map((t) => ({
     ...t,
     id: `${t.id}-stages`,
     screening: { requireAny: ENTRY_LEVEL_TERMS },
@@ -171,7 +174,7 @@ const JUNIOR_TERMS = [
  * surveillé, est pour lui la cible la plus évidente.
  */
 const VIRGILE_TARGETS: WatchTarget[] = WATCHLIST.map((t) =>
-  t.type === "adzuna"
+  t.type === "adzuna" && t.id === "adzuna-melbourne"
     ? ({
         ...t,
         id: "adzuna-melbourne-virgile",

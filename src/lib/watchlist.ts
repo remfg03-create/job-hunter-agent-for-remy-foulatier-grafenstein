@@ -11,6 +11,7 @@
 import type { WorkdayConfig } from "@/lib/sources/workday";
 import type { ElmoConfig } from "@/lib/sources/elmo";
 import type { AdzunaConfig } from "@/lib/sources/adzuna";
+import type { RugbyAuConfig } from "@/lib/sources/rugby-au";
 import type { Screening } from "@/lib/relevance";
 
 interface WatchTargetBase {
@@ -24,8 +25,10 @@ interface WatchTargetBase {
    * géographique ne s'applique pas — l'AGPC écrit « ... Head Office » dans le
    * champ lieu, un filtre naïf écarterait le poste le plus important.
    * "multi-city" : l'employeur recrute dans plusieurs villes, il faut filtrer.
+   * "australia" : aucun filtre de lieu. Réservé à la Coupe du monde de rugby
+   * 2027, dont les postes sont répartis entre les villes hôtes (Sydney surtout).
    */
-  geo: "melbourne" | "multi-city";
+  geo: "melbourne" | "multi-city" | "australia";
   /**
    * Resserrage propre à cette cible, fusionné par-dessus celui du profil.
    *
@@ -52,7 +55,58 @@ export interface AdzunaTarget extends WatchTargetBase {
   adzuna: Omit<AdzunaConfig, "appId" | "appKey">;
 }
 
-export type WatchTarget = WorkdayTarget | ElmoTarget | AdzunaTarget;
+export interface RugbyAuTarget extends WatchTargetBase {
+  type: "rugby-au";
+  rugbyAu: RugbyAuConfig;
+}
+
+export type WatchTarget = WorkdayTarget | ElmoTarget | AdzunaTarget | RugbyAuTarget;
+
+/**
+ * Coupe du monde de rugby 2027 (Australie, oct.-nov. 2027).
+ *
+ * Demandé le 2026-12-17 pour Rémy et Virgile, « impératif ». Deux écarts
+ * assumés par rapport au reste de la veille :
+ * - aucun filtre de lieu (les postes du comité d'organisation sont surtout à
+ *   Sydney) ;
+ * - aucun filtre de métier ni de séniorité : tout ce qui touche la compétition
+ *   doit arriver, la personne trie elle-même.
+ */
+const RWC_SCREENING = { offProfile: [], tooSenior: [] };
+
+export const RWC_TARGETS: WatchTarget[] = [
+  {
+    // Source officielle : les postes du LOC sont titrés « (Men's RWC 2027) ».
+    id: "rwc2027-rugby-australia",
+    employer: "Rugby World Cup 2027 — Rugby Australia (LOC)",
+    type: "rugby-au",
+    rugbyAu: {
+      listUrl: "https://www.rugby.com.au/more/jobs",
+      titleMustContain: ["rwc", "world cup"],
+    },
+    priority: "high",
+    geo: "australia",
+    screening: RWC_SCREENING,
+  },
+  {
+    // Le reste du marché : agences, stades, fédérations d'État, partenaires.
+    // Dans le titre, puis dans le corps (« Rugby World Cup 2027 » y figure
+    // souvent sans apparaître dans l'intitulé du poste).
+    id: "adzuna-rwc2027",
+    employer: "Adzuna (Coupe du monde de rugby 2027)",
+    type: "adzuna",
+    adzuna: {
+      where: "",
+      maxDaysOld: 30,
+      resultsPerQuery: 30,
+      titleQueries: ["rugby world cup", "rwc 2027", "rwc2027", "rwc27", "rwc 27", "world rugby"],
+      bodyQueries: ["rugby world cup 2027", "rugby world cup", "RWC 2027"],
+    },
+    priority: "high",
+    geo: "australia",
+    screening: RWC_SCREENING,
+  },
+];
 
 export const WATCHLIST: WatchTarget[] = [
   {
@@ -138,4 +192,7 @@ export const WATCHLIST: WatchTarget[] = [
     // Adzuna indexe toute l'Australie : le filtre géographique reste actif.
     geo: "multi-city",
   },
+  // Coupe du monde de rugby 2027 : après le flux Melbourne, qui doit rester la
+  // première cible Adzuna (les tests et les profils s'y réfèrent).
+  ...RWC_TARGETS,
 ];

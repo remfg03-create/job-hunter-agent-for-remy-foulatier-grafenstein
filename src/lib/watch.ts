@@ -10,6 +10,7 @@ import { WATCHLIST, type WatchTarget } from "@/lib/watchlist";
 import { fetchWorkdayJobs } from "@/lib/sources/workday";
 import { fetchElmoJobs, elmoSourceId } from "@/lib/sources/elmo";
 import { fetchAdzunaJobs } from "@/lib/sources/adzuna";
+import { fetchRugbyAuJobs, rugbyAuSourceId } from "@/lib/sources/rugby-au";
 import type { JobPosting } from "@/lib/sources/types";
 import {
   loadState, saveState, recordSuccess, recordFailure, type WatchState,
@@ -42,6 +43,7 @@ export function sourceIdOf(target: WatchTarget): string {
     case "workday": return `workday:${target.workday.tenant}`;
     case "elmo": return elmoSourceId(target.elmo);
     case "adzuna": return "adzuna:au";
+    case "rugby-au": return rugbyAuSourceId();
   }
 }
 
@@ -51,6 +53,8 @@ const defaultFetcher: Fetcher = (target) => {
       return fetchWorkdayJobs(target.workday);
     case "elmo":
       return fetchElmoJobs(target.elmo);
+    case "rugby-au":
+      return fetchRugbyAuJobs(target.rugbyAu);
     case "adzuna": {
       const appId = process.env.ADZUNA_APP_ID;
       const appKey = process.env.ADZUNA_APP_KEY;
@@ -95,7 +99,7 @@ export async function runWatch(opts: {
             }
           : undefined;
       const sorted = screen(found, {
-        assumeMelbourne: target.geo === "melbourne",
+        assumeMelbourne: target.geo !== "multi-city",
         screening: merged,
       });
       collected.push(...sorted.kept);

@@ -18,6 +18,9 @@ describe("WATCHLIST", () => {
       } else if (t.type === "elmo") {
         expect(t.elmo.host).toBeTruthy();
         expect(t.elmo.site).toBeTruthy();
+      } else if (t.type === "rugby-au") {
+        expect(t.rugbyAu.listUrl).toMatch(/^https:\/\//);
+        expect(t.rugbyAu.titleMustContain.length).toBeGreaterThan(0);
       } else {
         expect(t.adzuna.titleQueries.length).toBeGreaterThan(0);
       }

@@ -45,4 +45,21 @@ describe("PROFILES", () => {
     expect(adz("remy")!.bodyQueries).toContain("german speaking");
     expect(adz("virgile")!.bodyQueries).not.toContain("german speaking");
   });
+  it("surveille la Coupe du monde de rugby 2027 pour Rémy et Virgile, sans filtre de lieu ni de métier", () => {
+    for (const id of ["remy", "virgile"]) {
+      const p = PROFILES.find((x) => x.id === id)!;
+      const rwc = p.targets.filter((t) => t.id.includes("rwc2027"));
+      expect(rwc.map((t) => t.type).sort(), `profil ${id}`).toEqual(["adzuna", "rugby-au"]);
+      for (const t of rwc) {
+        expect(t.geo).toBe("australia");
+        expect(t.priority).toBe("high");
+        expect(t.screening).toEqual({ offProfile: [], tooSenior: [] });
+      }
+    }
+  });
+
+  it("n'impose pas la Coupe du monde de rugby à Matthieu", () => {
+    const m = PROFILES.find((p) => p.id === "matthieu")!;
+    expect(m.targets.some((t) => t.id.includes("rwc2027"))).toBe(false);
+  });
 });
