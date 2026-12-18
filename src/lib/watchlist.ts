@@ -12,7 +12,7 @@ import type { WorkdayConfig } from "@/lib/sources/workday";
 import type { ElmoConfig } from "@/lib/sources/elmo";
 import type { AdzunaConfig } from "@/lib/sources/adzuna";
 import type { RugbyAuConfig } from "@/lib/sources/rugby-au";
-import type { Screening } from "@/lib/relevance";
+import { TOO_SENIOR, type Screening } from "@/lib/relevance";
 
 interface WatchTargetBase {
   /** Identifiant interne stable, en kebab-case. */
@@ -69,10 +69,13 @@ export type WatchTarget = WorkdayTarget | ElmoTarget | AdzunaTarget | RugbyAuTar
  * assumés par rapport au reste de la veille :
  * - aucun filtre de lieu (les postes du comité d'organisation sont surtout à
  *   Sydney) ;
- * - aucun filtre de métier ni de séniorité : tout ce qui touche la compétition
- *   doit arriver, la personne trie elle-même.
+ * - aucun filtre de métier : tout ce qui touche la compétition doit arriver,
+ *   la personne trie elle-même.
+ * Un seul filtre de séniorité, ajouté le 2026-12-18 à la demande de Rémy
+ * (« des postes de directeur, ça sert à rien ») : les postes de direction
+ * (Director, Head of, Chief, General Manager, Vice President) sont écartés.
  */
-const RWC_SCREENING = { offProfile: [], tooSenior: [] };
+const RWC_SCREENING = { offProfile: [], tooSenior: TOO_SENIOR };
 
 export const RWC_TARGETS: WatchTarget[] = [
   {

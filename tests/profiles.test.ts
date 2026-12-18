@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { PROFILES } from "@/lib/profiles";
+import { screen } from "@/lib/relevance";
+import type { JobPosting } from "@/lib/sources/types";
 
 /**
  * Ce fichier existe pour une raison précise : une constante déclarée après son
@@ -53,7 +55,10 @@ describe("PROFILES", () => {
       for (const t of rwc) {
         expect(t.geo).toBe("australia");
         expect(t.priority).toBe("high");
-        expect(t.screening).toEqual({ offProfile: [], tooSenior: [] });
+        // Aucun filtre de métier, mais les postes de direction sont écartés.
+        expect(t.screening?.offProfile).toEqual([]);
+        expect(t.screening?.tooSenior).toContain("director");
+        expect(t.screening?.tooSenior).toContain("head of");
       }
     }
   });
@@ -61,5 +66,22 @@ describe("PROFILES", () => {
   it("n'impose pas la Coupe du monde de rugby à Matthieu", () => {
     const m = PROFILES.find((p) => p.id === "matthieu")!;
     expect(m.targets.some((t) => t.id.includes("rwc2027"))).toBe(false);
+  });
+  it("écarte les postes de direction de la Coupe du monde de rugby, garde les autres", () => {
+    const job = (title: string): JobPosting => ({
+      id: title, source: "adzuna:au", employer: "X", title, location: "Sydney", url: "",
+    });
+    const t = PROFILES.find((p) => p.id === "remy")!.targets.find((x) => x.id === "adzuna-rwc2027")!;
+    const { kept, rejected } = screen(
+      [
+        job("Director, Experiential Marketing & Sponsorships - Rugby World Cup 2027"),
+        job("Head of Travel & Hospitality (Men's RWC 2027 LOC)"),
+        job("Wayfinding Manager, RWC27"),
+        job("Venue Workforce Manager (Men's RWC 2027)"),
+      ],
+      { assumeMelbourne: true, screening: t.screening as never }
+    );
+    expect(kept.map((j) => j.title)).toEqual(["Wayfinding Manager, RWC27", "Venue Workforce Manager (Men's RWC 2027)"]);
+    expect(rejected).toHaveLength(2);
   });
 });
