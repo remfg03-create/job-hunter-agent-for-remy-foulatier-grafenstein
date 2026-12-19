@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-19T16:52:47.482Z",
+  "lastRunAt": "2026-12-19T21:07:16.925Z",
   "knownJobIds": [
     "adzuna:5873126771",
     "adzuna:5875679714",
@@ -792,31 +792,32 @@
     "adzuna:6009832134",
     "adzuna:6010842621",
     "adzuna:6011398739",
-    "adzuna:6011401166"
+    "adzuna:6011401166",
+    "adzuna:6011485049"
   ],
   "sourceHealth": {
     "elmo:grandprix:AustralianGrandPrixCorporationHeadOffice": {
-      "lastSuccessAt": "2026-12-19T16:52:47.482Z",
+      "lastSuccessAt": "2026-12-19T21:07:16.925Z",
       "lastErrorAt": "2026-11-20T19:55:27.684Z",
       "consecutiveFailures": 0
     },
     "elmo:grandprix:AustralianGrandPrixCorporationEvents": {
-      "lastSuccessAt": "2026-12-19T16:52:47.482Z",
+      "lastSuccessAt": "2026-12-19T21:07:16.925Z",
       "lastErrorAt": "2026-11-20T19:55:27.684Z",
       "consecutiveFailures": 0
     },
     "workday:tennis": {
       "lastSuccessAt": "2026-12-19T16:52:47.482Z",
-      "lastErrorAt": "2026-12-19T11:48:56.523Z",
-      "consecutiveFailures": 0
+      "lastErrorAt": "2026-12-19T21:07:16.925Z",
+      "consecutiveFailures": 1
     },
     "adzuna:au": {
-      "lastSuccessAt": "2026-12-19T16:52:47.482Z",
+      "lastSuccessAt": "2026-12-19T21:07:16.925Z",
       "lastErrorAt": null,
       "consecutiveFailures": 0
     },
     "rugby-au:jobs": {
-      "lastSuccessAt": "2026-12-19T16:52:47.482Z",
+      "lastSuccessAt": "2026-12-19T21:07:16.925Z",
       "lastErrorAt": null,
       "consecutiveFailures": 0
     }
